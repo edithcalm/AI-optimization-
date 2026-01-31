@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing — Choose Your Plan</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, sans-serif;
+      background-color: #f5f5f5;
+      color: #1a1a1a;
+    }
+
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 2rem 0 2.5rem;
+      border-bottom: 1px solid #e5e5e5;
+      margin-bottom: 2rem;
+    }
+
+    .hero__title {
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      font-weight: 700;
+      margin: 0 0 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero__subtitle {
+      font-size: 1.1rem;
+      color: #555;
+      margin: 0;
+      max-width: 42ch;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.5;
+    }
+
+    .section-heading {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 0 0 1rem;
+      color: #333;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: #fff;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      padding: 1.5rem;
+      border-radius: 12px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .card__title {
+      font-size: 1.4rem;
+      font-weight: bold;
+      margin: 0 0 0.25rem;
+    }
+
+    .card__price {
+      font-size: 1.2rem;
+      color: #0a7c42;
+      margin: 0 0 1rem;
+    }
+
+    .card__features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1rem;
+      flex: 1;
+    }
+
+    .card__features li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .card__features li:last-child {
+      border-bottom: none;
+    }
+
+    .card__btn {
+      background: #2563eb;
+      color: white;
+      padding: 0.7rem 1.2rem;
+      border: none;
+      margin-top: auto;
+      border-radius: 6px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 1rem;
+    }
+
+    .card__btn:hover {
+      background: #1d4ed8;
+    }
+
+    .card__btn:focus {
+      outline: 2px solid #000;
+      outline-offset: 2px;
+    }
+
+    .footer {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid #e5e5e5;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    .footer__note {
+      margin: 0 0 0.5rem;
+      max-width: 52ch;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.5;
+    }
+
+    .footer__links {
+      margin-top: 1rem;
+    }
+
+    .footer__links a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    .footer__links a:hover {
+      text-decoration: underline;
+    }
+
+    .footer__links span {
+      margin: 0 0.5rem;
+      color: #ccc;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <h1 class="hero__title">Simple, transparent pricing</h1>
+      <p class="hero__subtitle">Choose the plan that fits your team. Upgrade or downgrade anytime. No hidden fees.</p>
+    </header>
+
+    <section class="pricing-section" aria-labelledby="pricing-heading">
+      <h2 id="pricing-heading" class="section-heading">Plans &amp; features</h2>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <footer class="footer">
+      <p class="footer__note">All plans include a 14-day free trial. Cancel before the trial ends and you won’t be charged.</p>
+      <div class="footer__links">
+        <a href="#faq">FAQ</a><span>·</span><a href="#contact">Contact</a><span>·</span><a href="#guarantee">Money-back guarantee</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    /**
+     * Reusable Card component.
+     * @param {Object} options
+     * @param {string} options.title - Card title
+     * @param {string} options.price - Price text (e.g. "$9.99 / month")
+     * @param {string[]} options.features - List of feature strings
+     * @param {string} [options.buttonText='Choose plan'] - Button label
+     * @returns {HTMLElement} Card element
+     */
+    function Card({ title, price, features, buttonText = 'Choose plan' }) {
+      const card = document.createElement('div');
+      card.className = 'card';
+
+      const titleEl = document.createElement('h2');
+      titleEl.className = 'card__title';
+      titleEl.textContent = title;
+
+      const priceEl = document.createElement('p');
+      priceEl.className = 'card__price';
+      priceEl.textContent = price;
+
+      const list = document.createElement('ul');
+      list.className = 'card__features';
+      (features || []).forEach((text) => {
+        const li = document.createElement('li');
+        li.textContent = text;
+        list.appendChild(li);
+      });
+
+      const btn = document.createElement('button');
+      btn.className = 'card__btn';
+      btn.textContent = buttonText;
+      btn.type = 'button';
+
+      card.append(titleEl, priceEl, list, btn);
+      return card;
+    }
+
+    const plans = [
+      {
+        title: 'Basic Plan',
+        price: '$9.99 / month',
+        features: ['1 GB Storage', 'Basic Support', 'All Core Features'],
+        buttonText: 'Start Trial',
+      },
+      {
+        title: 'Pro Plan',
+        price: '$19.99 / month',
+        features: ['10 GB Storage', 'Priority Support', 'Advanced Analytics', 'API Access'],
+        buttonText: 'Get Pro',
+      },
+      {
+        title: 'Enterprise',
+        price: 'Custom',
+        features: ['Unlimited Storage', '24/7 Dedicated Support', 'Custom Integrations', 'SLA'],
+        buttonText: 'Contact Sales',
+      },
+    ];
+
+    const container = document.getElementById('cards');
+    plans.forEach((plan) => container.appendChild(Card(plan)));
+  </script>
+</body>
+</html>
